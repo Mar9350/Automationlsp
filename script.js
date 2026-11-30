@@ -33,28 +33,57 @@ var CATEGORIES = [
   { id: "python",    name: "Python Software",         shape: "triangle", color: "ink",    outline: true }
 ];
 
-/* quarter: 1–4, or null when only the year is known (the node then spans the year). */
+/* quarter: 1–4, or null when only the year is known (the node then spans the year).
+   title = short label on the axis. headline = chapter headline. story = paragraphs, in order. */
 var TIMELINE = [
-  { id: "2024-q1", year: 2024, quarter: 1, category: "cleanup", title: "Hatch Delete",
-    text: "Hatches hidden inside blocks made drawings heavy, and removing them meant editing every block. HDEL removes them from the block definitions in one command. It is the first tool on the timeline.",
+  { id: "2024-q1", year: 2024, quarter: 1, category: "cleanup", title: "Hatch Delete", headline: "The first command",
+    story: [
+      "It started with something small and stubborn. Hatches hidden inside blocks made every drawing heavy and cluttered, and the only way out was to open each block and clean it one by one.",
+      "So we asked a simple question: why are we doing this by hand?",
+      "HDEL was the answer. One command reaches into every block definition and clears the hatches at once. It was our first tool, and it gave us a rule we still follow: if a task repeats, it can be automated."
+    ],
     diagram: "hatch", before: "Manual cleanup", after: "One command" },
-  { id: "2024-q2", year: 2024, quarter: 2, category: "cleanup", title: "Layer cleanup and block text",
-    text: "LAYCLEAN cleans up layers in one command, with a keyword setup for each client. TXTDELBLK clears text from selected blocks. AREACHECK finds discrepancies between spaces and interior zones.",
+  { id: "2024-q2", year: 2024, quarter: 2, category: "cleanup", title: "Layer cleanup and block text", headline: "One standard, every client",
+    story: [
+      "Every client sends drawings their own way. Different layer names, different habits, different clutter, and every drawing still had to end up in the same Serraview standard.",
+      "LAYCLEAN learned to read the layer names, find the keywords, and move each object where it belongs, with a keyword setup for each client. TXTDELBLK cleared the text out of blocks, and AREACHECK found where spaces and interior zones didn't match.",
+      "For the first time, a clean drawing wasn't the finish line. It was the starting point."
+    ],
     diagram: "layers", before: "Mixed client layers", after: "Standard layers" },
-  { id: "2024-q3", year: 2024, quarter: 3, category: "qa", title: "Gap check",
-    text: "GAPCHECK is introduced to the team so gaps between polylines stay at zero. It hatches between space and zone boundaries, so any gap shows itself before peer review.",
+  { id: "2024-q3", year: 2024, quarter: 3, category: "qa", title: "Gap check", headline: "The mistake you can't see",
+    story: [
+      "Some errors don't look like errors. A gap between two boundaries can be smaller than a line, invisible on screen, and still break the data later.",
+      "GAPCHECK was introduced to the team to make the invisible visible. It hatches between space and zone polylines, so every gap shows itself before peer review.",
+      "The standard became simple and absolute: zero gaps."
+    ],
     diagram: "gap", before: "Hidden gap", after: "Zero gap" },
-  { id: "2025-q1", year: 2025, quarter: 1, category: "data", title: "First data export",
-    text: "An early version of the AutoCAD-to-Excel data export. Space data starts coming out of the drawing instead of being rebuilt by hand in Excel.",
+  { id: "2025-q1", year: 2025, quarter: 1, category: "data", title: "First data export", headline: "Out of the drawing",
+    story: [
+      "Mapping the floor was only half the job. The space data still had to be typed into Excel, one record at a time, separate from the drawing it came from.",
+      "The first AutoCAD-to-Excel export changed the direction of the work. The data started coming out of the drawing itself.",
+      "It was an early version. It was also the moment the drawing became a source of data, not just a picture."
+    ],
     diagram: "export", before: "Typed by hand", after: "Exported" },
-  { id: "2025-q2", year: 2025, quarter: 2, category: "mapping", title: "Bulk polyline",
-    text: "BULK POLYLINE (command Q4) creates boundaries from room labels in one run. Each label is the seed point for its room, so BOUNDARY no longer runs one room at a time.",
+  { id: "2025-q2", year: 2025, quarter: 2, category: "mapping", title: "Bulk polyline", headline: "Let the label do the work",
+    story: [
+      "Every room needs a boundary, and BOUNDARY draws them one room at a time. On a large floor, that's a long afternoon of the same clicks.",
+      "Then came a better question: every room already has a label inside it, so what if the label could do the work?",
+      "BULK POLYLINE, command Q4, uses each room label as its starting point and draws every boundary in one run, the same way every time."
+    ],
     diagram: "boundary", before: "One room at a time", after: "One run" },
-  { id: "2025-q3", year: 2025, quarter: 3, category: "data", title: "Client data export v3.3",
-    text: "The client data export reaches v3.3, with deeper logic so every space record is captured. It reads space polylines, area, centroid and labels, and writes a CSV with building and floor.",
+  { id: "2025-q3", year: 2025, quarter: 3, category: "data", title: "Client data export v3.3", headline: "Every record counts",
+    story: [
+      "An export that misses a record isn't a shortcut. It's a new problem.",
+      "Version 3.3 of the client data export was built so nothing slips through. It reads each space polyline, calculates area and centroid, reads the labels, and writes the building and floor into a CSV, with deeper logic so every space record is captured.",
+      "What began as a time-saver became something the team could depend on."
+    ],
     diagram: "data", before: "Records missed", after: "Every record" },
-  { id: "2026", year: 2026, quarter: null, category: "python", title: "The toolkit expands",
-    text: "New routines join the toolkit: GCDONUT, GRIDNUM, SMARTSELECT, DUPTYPE, GAPSCANFIX and more. Automation moves beyond LISP into standalone Python tools: ImageToDXF, CenterToText and TextTranslator.",
+  { id: "2026", year: 2026, quarter: null, category: "python", title: "The toolkit expands", headline: "Beyond the command line",
+    story: [
+      "By 2026, each tool had opened the door to the next. GCDONUT found the true center of every space. GRIDNUM numbered spaces straight from the grid. SMARTSELECT made selections smarter. DUPTYPE walked through label conflicts room by room. GAPSCANFIX went past finding gaps to fixing them.",
+      "Then automation stepped outside AutoCAD. ImageToDXF, CenterToText and TextTranslator brought standalone Python tools into the workflow.",
+      "What started as one command to delete hatches had become a full toolkit."
+    ],
     diagram: "toolkit", before: "AutoLISP", after: "AutoLISP + Python" }
 ];
 
@@ -490,6 +519,7 @@ var TOOLS = [
 
   /* ---------- 6. Timeline (ruler on desktop, rail on mobile) ---------- */
   function quarterCol(ch) { return (ch.year - CONFIG.AXIS.startYear) * 4 + (ch.quarter || 1); }
+  function storyOf(ch) { return (ch.story && ch.story.length) ? ch.story : [ch.text || "TODO"]; }
   function renderTimeline() {
     var nYears = CONFIG.AXIS.endYear - CONFIG.AXIS.startYear + 1, cols = nYears * 4;
     var host = $("#axis");
@@ -506,14 +536,18 @@ var TOOLS = [
       html += '<button type="button" class="node' + (span > 1 ? " node-span" : "") + '" id="node-' + esc(ch.id) + '" data-i="' + i + '" aria-expanded="false" aria-controls="ch-' + esc(ch.id) + '" style="grid-column:' + col + " / span " + span + '">' +
         '<span class="node-mark">' + shape(c, 16) + '</span><span class="node-q">' + esc(label(ch)) + '</span><span class="node-t">' + esc(ch.title) + "</span></button>" +
         '<section class="chapter" id="ch-' + esc(ch.id) + '" aria-labelledby="ch-' + esc(ch.id) + '-h" hidden>' +
-          '<div class="ch-text"><p class="kicker">' + esc(label(ch)) + " · " + pad(i + 1) + " / " + pad(TIMELINE.length) + "</p>" +
-          '<h3 class="ch-h" id="ch-' + esc(ch.id) + '-h">' + esc(ch.title) + "</h3>" +
-          '<p class="ch-p">' + esc(plain(ch.text)) + "</p>" +
+          '<div class="ch-text"><p class="kicker">' + esc(label(ch)) + " · " + esc(ch.title) + " · " + pad(i + 1) + " / " + pad(TIMELINE.length) + "</p>" +
+          '<h3 class="ch-h" id="ch-' + esc(ch.id) + '-h">' + esc(ch.headline || ch.title) + "</h3>" +
+          '<div class="ch-story">' + storyOf(ch).map(function (p) { return "<p>" + esc(plain(p)) + "</p>"; }).join("") + "</div>" +
           '<p class="kicker">Tools introduced</p>' +
           (tools.length ? '<div class="chips">' + tools.map(function (t) { return chip(t); }).join("") + "</div>"
                         : '<p class="muted">This milestone has no separate entry in the toolkit.</p>') +
           "</div>" +
           '<figure class="ch-fig">' + diagram(ch) + "<figcaption>" + esc(ch.before) + " \u2192 " + esc(ch.after) + "</figcaption></figure>" +
+          '<div class="ch-nav">' +
+            (i > 0 ? '<button type="button" class="btn btn-line" data-go="' + (i - 1) + '">← ' + esc(label(TIMELINE[i - 1])) + "</button>" : "") +
+            (i < TIMELINE.length - 1 ? '<button type="button" class="btn btn-line" data-go="' + (i + 1) + '">' + esc(label(TIMELINE[i + 1])) + " →</button>" : "") +
+          "</div>" +
         "</section>";
     });
     host.innerHTML = html;
@@ -527,6 +561,10 @@ var TOOLS = [
         if (k === "End") n = TIMELINE.length - 1;
         if (n !== null) { e.preventDefault(); select(n, true); }
       });
+    });
+    host.addEventListener("click", function (e) {
+      var g = e.target.closest && e.target.closest("[data-go]");
+      if (g) select(+g.getAttribute("data-go"), true);
     });
     select(0, false);
   }
@@ -653,7 +691,7 @@ var TOOLS = [
     }).join("");
   }
   /* Real download for text files (.lsp) when the site runs over http(s).
-     Opened from a folder (file:///), browsers decide; right-click → Save link as always works. */
+     Opened from a folder (file:///), the browser decides; right-click → Save link as always works. */
   function initDownloads() {
     doc.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a.btn-dl");
@@ -809,6 +847,6 @@ var TOOLS = [
     window.addEventListener("hashchange", onHash);
     onHash();
   }
-  /* script.js loads at the end of <body>, so the DOM is ready: boot before first paint (no layout shift). */
-  if (doc.getElementById("sheet")) boot();   // other pages (play/quiz.html) reuse the data only
+  /* script.js loads at the end of <body>. Other pages (play/quiz.html) reuse the data only. */
+  if (doc.getElementById("sheet")) boot();
 })();
